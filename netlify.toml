@@ -1,0 +1,17 @@
+# Netlify hosts ONLY the static frontend. The processor (FFmpeg + Whisper) must
+# run on a real machine reachable over HTTPS — set VITE_API_URL to point at it.
+# Netlify alone cannot accept multi-GB uploads or run FFmpeg (PRD §6).
+
+[build]
+  base = "frontend"
+  publish = "frontend/dist"
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# SPA fallback so client routing works.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

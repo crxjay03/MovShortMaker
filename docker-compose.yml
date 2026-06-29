@@ -1,0 +1,22 @@
+services:
+  frameflow:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Change these for any non-local deploy.
+      FRAMEFLOW_APP_USERNAME: ${FRAMEFLOW_APP_USERNAME:-admin}
+      FRAMEFLOW_APP_PASSWORD: ${FRAMEFLOW_APP_PASSWORD:-password}
+      FRAMEFLOW_WHISPER_MODEL: ${FRAMEFLOW_WHISPER_MODEL:-small}
+      FRAMEFLOW_WHISPER_DEVICE: ${FRAMEFLOW_WHISPER_DEVICE:-cpu}
+      FRAMEFLOW_WHISPER_COMPUTE_TYPE: ${FRAMEFLOW_WHISPER_COMPUTE_TYPE:-int8}
+      FRAMEFLOW_MAX_CONCURRENT: ${FRAMEFLOW_MAX_CONCURRENT:-1}
+      FRAMEFLOW_CORS_ORIGINS: ${FRAMEFLOW_CORS_ORIGINS:-}
+    volumes:
+      # Persist job data + extracted clips across restarts.
+      - ./data:/app/data
+      # Cache the downloaded Whisper model so it isn't re-fetched each run.
+      - whisper-cache:/root/.cache/huggingface
+
+volumes:
+  whisper-cache:
